@@ -5,8 +5,8 @@
  * This program reads shape data from a file, validates it, and calculates
  * areas. It handles all file and data exceptions.
  *
- * @author [Your Name Here]
- * @date [Current Date]
+ * @author Miguel Angel Prado
+ * @date 12/04/2026
  * @version 1.0
  */
 
@@ -55,46 +55,63 @@ int main() {
     cout << "--- Processing Shapes ---" << endl;
     string shapeType;
 
-    // STUDENT TODO: Wrap the entire 'while' loop in a try...catch block
     // that catches a ParseException.
-    
-    // Read from the file one "word" at a time
-    while (file >> shapeType) {
-        lineNumber++;
+    try {
+        // Read from the file one "word" at a time
+        while (file >> shapeType) {
+            lineNumber++;
 
-        if (shapeType == "square") {
-            double side;
-            file >> side;
-            
-            // STUDENT TODO: Wrap the call to calculateArea in a 
-            // try...catch block to handle std::invalid_argument.
-            double area = calculateArea(side); // Call library function
-            cout << "Line " << lineNumber << ": Square Area: " << area << endl;
+            if (shapeType == "square") {
+                double side;
+                file >> side;
 
-        }
-        else if (shapeType == "rectangle") {
-            double length, width;
-            file >> length >> width;
-            
-            // STUDENT TODO: Wrap the call to calculateArea in a 
-            // try...catch block to handle std::invalid_argument.
-            double area = calculateArea(length, width); // Call overloaded library function
-            cout << "Line " << lineNumber << ": Rectangle Area: " << area << endl;
-        }
-        else if (shapeType == "circle") {
-            double radius;
-            file >> radius;
+                // try...catch block to handle std::invalid_argument.
+                try {
+                    double area = calculateArea(side); // Call library function
+                    cout << "Line " << lineNumber << ": Square Area: " << area << endl;
+                }
+                catch (const invalid_argument& e) {
+                    cerr << e.what() << endl;
+                }
 
-            // STUDENT TODO: Wrap the call to calculateCircleArea in a 
-            // try...catch block to handle std::invalid_argument.
-            double area = calculateCircleArea(radius); // Call library function
-            cout << "Line " << lineNumber << ": Circle Area: " << area << endl;
+            }
+            else if (shapeType == "rectangle") {
+                double length, width;
+                file >> length >> width;
+
+                // try...catch block to handle std::invalid_argument.
+                try {
+                    double area = calculateArea(length, width); // Call overloaded library function
+                    cout << "Line " << lineNumber << ": Rectangle Area: " << area << endl;
+                }
+                catch (const invalid_argument& e) {
+                    cerr << e.what() << endl;
+                }
+            }
+            else if (shapeType == "circle") {
+                double radius;
+                file >> radius;
+
+                // try...catch block to handle std::invalid_argument.
+                try {
+                    double area = calculateCircleArea(radius); // Call library function
+                    cout << "Line " << lineNumber << ": Circle Area: " << area << endl;
+                }
+                catch (const invalid_argument& e) {
+                    cerr << e.what() << endl;
+                }
+            }
+            else {
+                // 'throw ParseException("Unknown shape type: " + shapeType, lineNumber);'
+                throw ParseException("Unknown shape type: " + shapeType, lineNumber);
+            }
         }
-        else {
-            // STUDENT TODO: Replace this 'cerr' statement with a 
-            // 'throw ParseException("Unknown shape type: " + shapeType, lineNumber);'
-            cerr << "Line " << lineNumber << ": Error: Unknown shape type: " << shapeType << endl;
-        }
+    }
+    catch (const ParseException& e) {
+        cerr << e.what() << endl;
+    }
+    catch (const std::exception& e) {
+        cerr << e.what() << endl;
     }
     
     // The catch block for ParseException should go here.
@@ -107,4 +124,3 @@ int main() {
     
     return 0; // Successful execution
 }
-

@@ -5,8 +5,8 @@
  * This file defines the interfaces for custom exceptions,
  * including FileOpenException and ParseException.
  *
- * @author [Your Name Here]
- * @date [Current Date]
+ * @author Miguel Angel Prado
+ * @date 12/04/2026
  * @version 1.0
  */
 
@@ -45,6 +45,7 @@ public:
 class ParseException : public std::exception {
 private:
     std::string msg;
+    int lineNumber;
 
 public:
     /**
@@ -52,6 +53,8 @@ public:
      * @param message The error message.
      */
     ParseException(const std::string& message) : msg(message) {}
+
+    ParseException(const std::string & string, int line_number) : msg (string), lineNumber(line_number) {}
 
     /**
      * @brief Returns the error message.
